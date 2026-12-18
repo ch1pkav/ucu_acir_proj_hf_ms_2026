@@ -1,0 +1,14 @@
+TEST 4
+
+SPICE:
+.tran 0 220m 0 0.8u
+.meas tran V_FINAL    avg V(V_ADC) from 90m to 100m
+.meas tran T_SET_2PCT find time when abs(V(V_ADC)-V_FINAL)=0.02*V_FINAL cross=last
+.meas tran T_SET_05   find time when abs(V(V_ADC)-V_FINAL)=0.005*V_FINAL cross=last
+
+VIN_RAW:
+SINE(0 7.071 50k 0 0 0 5000)
+
+v_final: AVG(V(V_ADC) )=2.48894073586 FROM 0.09 TO 0.1
+t_set_2pct: time =0.102137310454 at 0.102137310454
+t_set_05: time =0.101054875249 at 0.101054875249

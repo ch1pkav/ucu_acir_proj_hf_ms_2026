@@ -1,0 +1,7 @@
+TEST 5
+
+VIN_RAW:
+SINE(0 14 50k)
+
+SPICE:
+.tran 0 150m 0 0.8u
